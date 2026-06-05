@@ -116,3 +116,83 @@ footer { padding: 30px 0 10px; color: var(--muted); font-size: 13px; }
   .peopleRail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .peopleRail .avatar { width: 72px; height: 72px; }
 }
+
+/* v6: brand header moved outside hero + popcorn mark */
+.siteBrand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  margin: 0 0 18px;
+  padding-left: 36px;
+}
+.siteBrand .popcornMark {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(46,232,255,.18)) drop-shadow(0 0 18px rgba(255,79,184,.16));
+}
+.siteBrand .brandLogo {
+  width: min(300px, 52vw);
+  height: auto;
+  max-height: 84px;
+  object-fit: contain;
+  object-position: left center;
+}
+.hero h1,
+.hero > p {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.hero h1 {
+  max-width: 900px;
+}
+.hero > p {
+  max-width: 700px;
+}
+.hero .actorGrid {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.heroActions {
+  justify-content: flex-start;
+}
+
+@media (max-width: 760px) {
+  .siteBrand {
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    margin: 6px 0 16px;
+    padding-left: 0;
+    text-align: center;
+  }
+  .siteBrand .popcornMark {
+    width: 110px;
+    height: 110px;
+  }
+  .siteBrand .brandLogo {
+    width: min(230px, 68vw);
+    max-height: 70px;
+    object-position: center;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 10.8vw, 42px);
+    line-height: .95;
+    letter-spacing: -0.06em;
+    text-align: center;
+  }
+  .hero > p {
+    font-size: 16px;
+    text-align: center;
+  }
+  .heroActions {
+    justify-content: center;
+  }
+  .heroActions .primary,
+  .heroActions .ghost {
+    width: 100%;
+  }
+}
